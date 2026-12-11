@@ -7,7 +7,7 @@ import { MOVES, SYMBOLS, label } from './rps-rules.js'
 
 var STYLE_ID = 'rps-style'
 var CSS = [
-  ':root{font-size:calc(6px + 1.2vmin)}',
+  ':root{font-size:1.8vmin}',
   '.rps-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;',
   'height:100%;box-sizing:border-box;padding:3vmin;font-family:Arial,sans-serif}',
   '.rps-status{font-size:1.6rem;text-align:center;margin-bottom:2vmin;min-height:6vmin}',
@@ -26,8 +26,8 @@ var CSS = [
   '.rps-choice.rps-picked{background:#0ea5e9}',
   '.rps-choice:disabled{cursor:default;opacity:0.5}',
   '.rps-hidden{display:none}',
-  '@media (min-aspect-ratio:1/1){.rps-status{font-size:2.7rem}.rps-score{font-size:3.4rem}',
-  '.rps-sym{font-size:9rem}.rps-name{font-size:1.8rem}}',
+  '.rps-wide .rps-status{font-size:2.7rem}.rps-wide .rps-score{font-size:3.4rem}',
+  '.rps-wide .rps-sym{font-size:9rem}.rps-wide .rps-name{font-size:1.8rem}',
 ].join('')
 
 // Mounts the arena into `root`. `onPick(move)` fires when a choice is tapped;
@@ -124,4 +124,18 @@ function injectStyle() {
   style.id = STYLE_ID
   style.textContent = CSS
   document.head.appendChild(style)
+  followWindowShape()
+}
+
+// Wide windows get bigger text. The class is set from the window's shape, on
+// load and on resize, instead of a media query.
+function followWindowShape() {
+  function apply() {
+    var root = document.documentElement
+    var wide = window.innerWidth >= window.innerHeight
+    root.className = root.className.replace(/(^| )rps-wide( |$)/g, ' ').replace(/^ +| +$/g, '')
+    if (wide) root.className += (root.className ? ' ' : '') + 'rps-wide'
+  }
+  apply()
+  window.addEventListener('resize', apply)
 }

@@ -4,7 +4,7 @@ import { createBoardElement } from './shared/battleship-core.js'
 (function () {
   var HAND_STYLES = `
     :root {
-      font-size: calc(6px + 1.2vmin);
+      font-size: 1.8vmin;
     }
 
     .game-shell {
@@ -203,62 +203,6 @@ import { createBoardElement } from './shared/battleship-core.js'
       bottom: 8%;
     }
 
-    @media (max-height: 420px) {
-      .game-shell {
-        gap: 5px;
-      }
-
-      .game-boards {
-        gap: 5px;
-      }
-
-      .game-panel {
-        gap: 3px;
-      }
-
-      .game-turn-banner {
-        padding: 4px 6px;
-        font-size: 2.7rem;
-      }
-
-      .game-status,
-      .game-panel-title {
-        font-size: 2.1rem;
-      }
-
-      .game-note {
-        font-size: 1.5rem;
-        line-height: 1.04;
-      }
-
-      .game-controls {
-        gap: 4px;
-      }
-
-      .game-button {
-        min-height: 22px;
-        padding: 3px 6px;
-        font-size: 2.1rem;
-        border-radius: 9px;
-      }
-
-      .board-grid {
-        width: min(100%, 18vh, 68vw);
-      }
-
-      .board-row {
-        gap: 1px;
-      }
-
-      .board-coordinate {
-        font-size: 0.9rem;
-      }
-
-      .board-cell {
-        font-size: 1.2rem;
-        border-radius: 3px;
-      }
-    }
   `
   var latestState = null
   var root = document.createElement('main')
