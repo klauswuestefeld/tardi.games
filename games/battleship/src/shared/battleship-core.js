@@ -568,25 +568,27 @@ function ensureBoardRows(board, size) {
     return
   }
 
-  board.replaceChildren()
+  while (board.firstChild) {
+    board.removeChild(board.firstChild)
+  }
 
   headerRow = document.createElement('div')
   headerRow.className = 'board-row board-coordinate-row'
   corner = document.createElement('span')
   corner.className = 'board-coordinate board-coordinate-corner'
-  headerRow.append(corner)
+  headerRow.appendChild(corner)
 
   for (x = 0; x < size; x += 1) {
     label = document.createElement('span')
     label.className = 'board-coordinate board-coordinate-column'
     label.textContent = columnLabelForIndex(x)
-    headerRow.append(label)
+    headerRow.appendChild(label)
   }
 
   corner = document.createElement('span')
   corner.className = 'board-coordinate board-coordinate-corner'
-  headerRow.append(corner)
-  board.append(headerRow)
+  headerRow.appendChild(corner)
+  board.appendChild(headerRow)
 
   for (y = 0; y < size; y += 1) {
     row = document.createElement('div')
@@ -594,38 +596,38 @@ function ensureBoardRows(board, size) {
     label = document.createElement('span')
     label.className = 'board-coordinate board-coordinate-row-label'
     label.textContent = String(y + 1)
-    row.append(label)
+    row.appendChild(label)
 
     for (x = 0; x < size; x += 1) {
       cell = document.createElement('button')
       cell.type = 'button'
-      row.append(cell)
+      row.appendChild(cell)
     }
 
     label = document.createElement('span')
     label.className = 'board-coordinate board-coordinate-row-label'
     label.textContent = String(y + 1)
-    row.append(label)
-    board.append(row)
+    row.appendChild(label)
+    board.appendChild(row)
   }
 
   row = document.createElement('div')
   row.className = 'board-row board-coordinate-row'
   corner = document.createElement('span')
   corner.className = 'board-coordinate board-coordinate-corner'
-  row.append(corner)
+  row.appendChild(corner)
 
   for (x = 0; x < size; x += 1) {
     label = document.createElement('span')
     label.className = 'board-coordinate board-coordinate-column'
     label.textContent = columnLabelForIndex(x)
-    row.append(label)
+    row.appendChild(label)
   }
 
   corner = document.createElement('span')
   corner.className = 'board-coordinate board-coordinate-corner'
-  row.append(corner)
-  board.append(row)
+  row.appendChild(corner)
+  board.appendChild(row)
 }
 
 function attachCellHandler(cell, onSelect, x, y, cellState) {
@@ -662,7 +664,11 @@ function updateCellLabel(cell, cellState) {
   secondWave.className = 'board-cell-miss-wave board-cell-miss-wave-second'
   firstWave.textContent = '~'
   secondWave.textContent = '~'
-  cell.replaceChildren(firstWave, secondWave)
+  while (cell.firstChild) {
+    cell.removeChild(cell.firstChild)
+  }
+  cell.appendChild(firstWave)
+  cell.appendChild(secondWave)
 }
 
 function columnLabelForIndex(index) {
